@@ -61,8 +61,11 @@
         </style>
     </head>
     <body>
+        
         <div class="login-card">
+            
             <h4 class="login-title">Iniciar Sesión</h4>
+            
             <form method="POST" class="login-form">
                 {% csrf_token %}
                 <div class="fs-field">
@@ -74,6 +77,11 @@
                     <input class="fs-input" type="password" id="password" name="password" placeholder="Escribe tu contraseña..." required>
                 </div>
                 <button type="submit" class="btn-submit">Iniciar Sesión</button>
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert-error">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
             </form>
         </div>
     </body>

@@ -128,3 +128,4 @@ MAILERS = {
 }
 
 STATIC_URL = 'static/'
+DEFAULT_FROM_EMAIL = "no-reply@tudominio.com"
