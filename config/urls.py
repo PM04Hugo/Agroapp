@@ -17,6 +17,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from Agroapp import views
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', views.registro_view, name='register'),
+    path('login/',views.login_view, name='login'),
+    path('home/', views.home_view, name='home'),
 ]
