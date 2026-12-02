@@ -1,11 +1,16 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import login, authenticate, logout
-from django.contrib.auth.models import User
+from django.contrib.auth import login, authenticate, logout, get_user_model
 from django.contrib import messages
 from django.core.mail import send_mail
 from django.urls import reverse
+from datetime import timedelta
+from django.utils import timezone
+from django.conf import settings
 
 from .tokens import account_activation_token
+
+
+Usuario = get_user_model()
 
 
 
@@ -32,23 +37,41 @@ from .tokens import account_activation_token
 
 def registro_view(request):
     if request.method == 'POST':
-        usuario = request.POST['usuario']
-        email = request.POST['email'].lower()
-        password = request.POST['password']
+        
+        ##################################################################################################################
+        limite = timezone.now() - timedelta(seconds=settings.PASSWORD_RESET_TIMEOUT)
+        Usuario.objects.filter(
+            is_active=False,
+            date_joined__lt=limite,
+            is_staff=False,
+            is_superuser=False,
+        ).delete()
+        ## Esto de cara a futuro se podría cambiar a un daemon que corra por detras de todo el sistema, por ahora es una comprobación
+        ## Si hay dos simultaneos podría haber problemas, por ello mejor de cara a futuro el daemon, por ahora sirve
+        
+        usuario = request.POST.get('usuario', '').strip().lower()
+        nombre = request.POST.get('nombre', 'usuario').strip()
+        apellido = request.POST.get('apellido', '').strip()
+        telefono = request.POST.get('telefono', '').strip()
+        email = request.POST.get('email', '').strip().lower()
+        password = request.POST.get('password', '')
 
-        if User.objects.filter(username=usuario).exists():
+        if Usuario.objects.filter(username=usuario).exists():
             messages.error(request, 'El nombre de usuario ya está en uso')
             return render(request, 'registro.html')
 
-        if User.objects.filter(email__iexact=email).exists():
+        if Usuario.objects.filter(email__iexact=email).exists():
             messages.error(request, 'Ya existe una cuenta con este correo')
             return render(request, 'registro.html')
 
         # Se crea inactivo: no podrá iniciar sesión hasta confirmar el correo
-        user = User.objects.create_user(
+        user = Usuario.objects.create_user(
             username=usuario,
             email=email,
             password=password,
+            nombre=nombre,
+            apellido=apellido,
+            telefono=telefono,
             is_active=False,
         )
 
@@ -68,7 +91,7 @@ def registro_view(request):
     return render(request, 'registro.html')
 
 def activar_view(request, user_id, token):
-    user = User.objects.filter(pk=user_id).first()
+    user = Usuario.objects.filter(pk=user_id).first()
 
     if user and account_activation_token.check_token(user, token):
         user.is_active = True
@@ -82,14 +105,14 @@ def activar_view(request, user_id, token):
 
 def login_view(request):
     if request.method == 'POST':
-        usuario = request.POST['usuario']
+        usuario = request.POST['usuario'].strip().lower()
         password = request.POST['password']
         
-        User = authenticate(request, username=usuario, password=password)
+        user = authenticate(request, username=usuario, password=password)
         
-        if User is not None:
-            if User.is_active:
-                login(request, User)
+        if user is not None:
+            if user.is_active:
+                login(request, user)
                 return redirect('home')
             else:
                 messages.error(request, 'Tu cuenta no está activada. Revisa tu correo.')

@@ -129,3 +129,12 @@ MAILERS = {
 
 STATIC_URL = 'static/'
 DEFAULT_FROM_EMAIL = "no-reply@tudominio.com"
+
+
+AUTH_USER_MODEL = "Agroapp.Usuario"
+
+AUTHENTICATION_BACKENDS = [
+    "django.contrib.auth.backends.AllowAllUsersModelBackend",
+]
+
+PASSWORD_RESET_TIMEOUT = 60 * 1
