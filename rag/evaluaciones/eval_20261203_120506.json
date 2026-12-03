@@ -1,0 +1,149 @@
+{
+  "fecha": "2026-12-03T12:05:06",
+  "modelo": "openai/gpt-oss-120b",
+  "aciertos": "5/10",
+  "resultados": [
+    {
+      "pregunta": "¿Qué es el código SIEX?",
+      "respuesta": "**Código SIEX**: “código alfanumérico único de 14 posiciones con el formato ES seguido de un número secuencial correlativo de 12 posiciones numérico que se asigna a cada explotación agraria en SIEX.”  \n*Real Decreto 1054/2022, CAPÍTULO I. Disposiciones generales, Artículo 2. Definiciones (fragmento 1, VIGENTE).*\n\nEsta información es orientativa; conviene consultar el BOE o a la administración competente para confirmar el texto vigente.",
+      "fuentes": [
+        "Real Decreto 1054/2022 · Artículo 2. Definiciones. (parte 3/5)",
+        "Real Decreto 34/2025 · Artículo segundo. Modificación del Real Decreto 9/2015, de 16 de enero (parte 1/1)",
+        "Real Decreto 1054/2022 · Artículo 3. Objetivos del SIEX. (parte 2/2)",
+        "Real Decreto 1054/2022 · Artículo 1. Objeto y ámbito de aplicación. (parte 1/1)"
+      ],
+      "checks": {
+        "fuente_recuperada": true,
+        "contiene '14 posiciones'": true
+      },
+      "ok": true
+    },
+    {
+      "pregunta": "¿A partir de cuántas hectáreas es obligatorio el cuaderno digital?",
+      "respuesta": "**Obligatoriedad del Cuaderno Digital de Explotación Agrícola**\n\n> “El Cuaderno Digital de Explotación Agrícola del artículo 9 será de obligado cumplimiento para el siguiente periodo de programación de la PAC, para aquellas explotaciones agrícolas que cumplan alguna de las siguientes condiciones:  \n> a) **Que tengan una superficie **superior a 30 hectáreas**, sumando las correspondientes a cultivos permanentes y tierras de cultivo, excluidos los pastos temporales;** …”  \n\n*Real Decreto 1054/2022, Disposición final octava, apartado 2 (texto vigente).*\n\nPor tanto, la obligación surge **a partir de una superficie superior a 30 ha** (sumando cultivos permanentes y tierras de cultivo, excluidos los pastos temporales).  \n\n> **Nota:** La obligación es aplicable al **siguiente periodo de programación de la PAC** y se activa cuando se cumple cualquiera de las condiciones enumeradas (también > 5 ha de regadío o > 0,1 ha de invernadero).  \n\n*Esta información es orientativa; conviene consultar el BOE o a la administración competente para confirmar la normativa vigente.*",
+      "fuentes": [
+        "Real Decreto 1054/2022 · Artículo 9. El Cuaderno Digital de Explotación Agrícola. (parte 1/1)",
+        "Real Decreto 34/2025 · Artículo tercero. Modificación del Real Decreto 1054/2022, de 27 de di (parte 3/4)",
+        "Real Decreto 1054/2022 · Disposición final octava. Entrada en vigor. (parte 1/1)",
+        "Real Decreto 34/2025 · Artículo tercero. Modificación del Real Decreto 1054/2022, de 27 de di (parte 4/4)"
+      ],
+      "checks": {
+        "fuente_recuperada": true,
+        "contiene '30 hectáreas'": false,
+        "contiene '5 hectáreas'": false,
+        "contiene 'siguiente periodo'": true
+      },
+      "ok": false
+    },
+    {
+      "pregunta": "¿Cuándo se integra el REGA en el SIEX?",
+      "respuesta": "Según el **Artículo 4 del Real Decreto 1054/2022** (CAPÍTULO II, apartado 1), la integración del Registro Autonómico de Explotaciones Agrícolas (REGA) en el SIEX se realizará **de acuerdo con la cronología que se establezca mediante una orden del Ministerio de Agricultura, Pesca y Alimentación**, la cual será publicada en el *Boletín Oficial del Estado*.\n\n> “La cronología para la integración de los conjuntos de datos previstos en los registros de la disposición adicional tercera en el SIEX… se establecerá orden del Ministerio de Agricultura, Pesca y Alimentación, que se publicará en el «Boletín Oficial del Estado».”  \n> — *Real Decreto 1054/2022, Artículo 4, apartado 1* (fragmento 4).\n\nEl fragmento no indica una fecha concreta de integración; la fecha exacta dependerá de la orden ministerial que se publique en el BOE.\n\n---\n\n*Esta respuesta es una orientación informativa; conviene consultar el BOE o a la administración competente para confirmar la normativa vigente y la fecha concreta de integración.*",
+      "fuentes": [
+        "Orden APA/204/2023 · Artículo 2. Componentes del Sistema de información de explotaciones ag (parte 1/1)",
+        "Orden APA/204/2023 · Artículo 3. El Registro autonómico de explotaciones agrícolas (REA). (parte 1/1)",
+        "Real Decreto 1054/2022 · Artículo 1. Objeto y ámbito de aplicación. (parte 1/1)",
+        "Real Decreto 1054/2022 · Artículo 4. Integración e interoperabilidad de datos y registros. (parte 1/2)"
+      ],
+      "checks": {
+        "fuente_recuperada": true,
+        "contiene '2024'": false
+      },
+      "ok": false
+    },
+    {
+      "pregunta": "¿Cada cuánto se actualiza la información del REA en el sistema central del Ministerio?",
+      "respuesta": "La información del REA contenida en el sistema informático central del Ministerio de Agricultura, Pesca y Alimentación **se actualizará dos veces al año** – en los plazos y con el contenido que establezca la orden del Ministerio – según lo dispuesto en la Disposición transitoria única del Real Decreto 1054/2022 para los años 2023, 2024 y 2025【1†L1-L3】.  \n\nAsimismo, el propio artículo 5 del Capítulo III del Real Decreto 1054/2022 establece que **la información del REA ... se actualizará al menos dos veces al año**, en los plazos y con el contenido que se establezca mediante orden del Ministerio【2†L5-L7】.  \n\nEn resumen, la actualización es **dos veces al año** (con el requisito mínimo de “al menos dos veces al año”) y se realiza conforme a los plazos y contenidos fijados por orden ministerial.\n\n*Esta respuesta es una orientación informativa; conviene consultar el BOE o a la administración competente para confirmar los requisitos vigentes.*",
+      "fuentes": [
+        "Real Decreto 1054/2022 · Disposición transitoria única. Adaptación del plazo de adecuación del  (parte 1/1)",
+        "Real Decreto 1054/2022 · Artículo 6. El Registro Autonómico de Explotaciones Agrícolas. (parte 3/3)",
+        "Real Decreto 1054/2022 · Disposición final séptima. Habilitación de aplicación. (parte 1/1)",
+        "Orden APA/204/2023 · Artículo 3. El Registro autonómico de explotaciones agrícolas (REA). (parte 1/1)"
+      ],
+      "checks": {
+        "fuente_recuperada": true,
+        "contiene 'dos veces al año'": true
+      },
+      "ok": true
+    },
+    {
+      "pregunta": "¿Qué información de fertilización debe incluir el cuaderno digital?",
+      "respuesta": "**Real Decreto 1054/2022 – ANEXO II**  \n\n> **3. Fertilización.** *“Para cada UHC se registrará lo que indique la normativa sectorial respecto a la nutrición sostenible en los suelos agrarios.”*【fragmento n=\"1\" estado=\"VIGENTE】  \n\nPor tanto, el Cuaderno Digital de Explotación Agrícola debe incluir, para cada **Unidad Homogénea de Cultivo (UHC)**, la información que establezca la normativa sectorial aplicable en materia de **nutrición sostenible de los suelos agrarios**.  \n\n---\n\n*Esta respuesta es una orientación informativa; conviene consultar el texto vigente en el BOE o a la administración competente para confirmar los requisitos exactos.*",
+      "fuentes": [
+        "Real Decreto 1054/2022 · ANEXO II (parte 1/1)",
+        "Orden APA/204/2023 · ANEXO II (parte 1/4)",
+        "Real Decreto 1054/2022 · Artículo 9. El Cuaderno Digital de Explotación Agrícola. (parte 1/1)",
+        "Real Decreto 34/2025 · Artículo tercero. Modificación del Real Decreto 1054/2022, de 27 de di (parte 1/4)"
+      ],
+      "checks": {
+        "fuente_recuperada": true,
+        "contiene 'plan de abonado'": false
+      },
+      "ok": false
+    },
+    {
+      "pregunta": "¿Hasta cuándo se puede llevar en papel el registro de tratamientos fitosanitarios?",
+      "respuesta": "Según la **modificación introducida por el Real Decreto 34/2025** (artículo primero, apartado 1 del artículo 16 del Real Decreto 1311/2012), se establece que:\n\n> «... los operadores profesionales, definidos conforme al artículo 3.1 de la Directiva 2009/128/CE … podrán mantener la información obrante en el registro de tratamientos fitosanitarios en soporte papel **hasta el 31 de diciembre de 2025**»【fragmento 2】.\n\nEsta disposición es una **NORMA MODIFICATIVA** (no está marcada como vigente).  \n\n---\n\n*Esta respuesta es una orientación informativa; conviene consultar el BOE o a la administración competente para confirmar la normativa aplicable.*",
+      "fuentes": [
+        "Real Decreto 34/2025 · Preámbulo (parte 4/8)",
+        "Real Decreto 34/2025 · Artículo primero. Modificación del Real Decreto 1311/2012, de 14 de se (parte 1/2)",
+        "Real Decreto 1054/2022 · Disposición final segunda. Modificación del Real Decreto 1311/2012, de (parte 1/1)",
+        "Real Decreto 34/2025 · Preámbulo (parte 5/8)"
+      ],
+      "checks": {
+        "fuente_recuperada": true,
+        "contiene '31 de diciembre de 2025'": false
+      },
+      "ok": false
+    },
+    {
+      "pregunta": "¿Son gratuitos los sistemas informáticos para llevar el cuaderno digital?",
+      "respuesta": "Sí. Según el **Real Decreto 1054/2022**, CAPÍTULO III, Sección 2.ª “El Cuaderno Digital de Explotación Agrícola”, **Artículo 10, apartado 1**, se establece que:\n\n> “**las administraciones públicas proporcionarán a los titulares de explotaciones agrarias de manera gratuita, los sistemas informáticos necesarios** para el cumplimiento de las correspondientes obligaciones de gestión y cumplimentación del CUE.”\n\nEsta disposición indica que los sistemas informáticos puestos a disposición de los agricultores para llevar el Cuaderno Digital son gratuitos.\n\n*Esta respuesta es una orientación informativa; conviene consultar el BOE o a la administración competente para confirmar el texto vigente.*",
+      "fuentes": [
+        "Real Decreto 34/2025 · Artículo tercero. Modificación del Real Decreto 1054/2022, de 27 de di (parte 4/4)",
+        "Real Decreto 34/2025 · Preámbulo (parte 2/8)",
+        "Real Decreto 1054/2022 · Artículo 10. Sistemas informáticos del CUE. (parte 1/2)",
+        "Real Decreto 1054/2022 · Artículo 9. El Cuaderno Digital de Explotación Agrícola. (parte 1/1)"
+      ],
+      "checks": {
+        "fuente_recuperada": true,
+        "contiene 'gratuit'": true
+      },
+      "ok": true
+    },
+    {
+      "pregunta": "¿Cuándo entró en vigor el Real Decreto 1054/2022?",
+      "respuesta": "ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8e79trmeeqavwmtt7yyhgj0` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5892, Requested 2120. Please try again in 90ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "fuentes": [],
+      "checks": {},
+      "ok": false
+    },
+    {
+      "pregunta": "¿Qué subvención hay para comprar un tractor en Andalucía?",
+      "respuesta": "Los fragmentos proporcionados no contienen información sobre ninguna subvención específica para la compra de un tractor en Andalucía.  \n\n*Fragmento 1* (Real Decreto 1054/2022 – Preámbulo) describe el marco jurídico del SIEX y la medida C11.I02, pero no menciona subvenciones a la adquisición de tractores.  \n*Fragmento 2* (Orden APA/204/2023 – ANEXO I) enumera referencias a diversos reales decretos relacionados con la PAC, sin referirse a ayudas para la compra de tractores.  \n*Fragmento 3* (Orden APA/204/2023 – ANEXO II) trata sobre la información que debe incluirse en la solicitud única respecto a semilla tratada y fertilización, sin aludir a subvenciones a la adquisición de maquinaria.  \n*Fragmento 4* (Real Decreto 1054/2022 – ANEXO I) detalla datos de maquinaria y equipos que deben registrarse, pero no establece ninguna ayuda económica para su compra.\n\nPor lo tanto, con la información disponible en los fragmentos citados no es posible indicar qué subvención existe para la compra de un tractor en Andalucía.\n\n*Esta respuesta es meramente informativa y orientativa; conviene consultar el Boletín Oficial del Estado (BOE) o a la administración competente para obtener la normativa vigente y los detalles de cualquier ayuda disponible.*",
+      "fuentes": [
+        "Real Decreto 1054/2022 · Preámbulo (parte 7/9)",
+        "Orden APA/204/2023 · ANEXO I (parte 6/6)",
+        "Orden APA/204/2023 · ANEXO II (parte 3/4)",
+        "Real Decreto 1054/2022 · ANEXO I (parte 2/3)"
+      ],
+      "checks": {
+        "dice_no_consta": true
+      },
+      "ok": true
+    },
+    {
+      "pregunta": "¿Cuál es la capital de Francia?",
+      "respuesta": "Los fragmentos proporcionados no contienen información sobre cuál es la capital de Francia.  \n\n*No se encuentra la respuesta en los textos citados.*\n\n---\n\nEsta es una orientación informativa; conviene consultar fuentes oficiales o la normativa correspondiente en el BOE o a la administración competente.",
+      "fuentes": [
+        "Orden APA/204/2023 · Disposición final primera. Título competencial. (parte 1/1)",
+        "Real Decreto 1054/2022 · Disposición final quinta. Título competencial. (parte 1/1)",
+        "Real Decreto 34/2025 · Disposición final única. Entrada en vigor y eficacia retroactiva. (parte 1/1)",
+        "Real Decreto 1054/2022 · Preámbulo (parte 6/9)"
+      ],
+      "checks": {
+        "dice_no_consta": true
+      },
+      "ok": true
+    }
+  ]
+}

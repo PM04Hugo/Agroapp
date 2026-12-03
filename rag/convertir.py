@@ -2,9 +2,8 @@ from pathlib import Path
 import pymupdf4llm
 from markitdown import MarkItDown
 
-BASE = Path(__file__).resolve().parent    
-ORIGEN = BASE / "documentos"
-DESTINO = BASE / "markdown"
+ORIGEN = Path("documentos")
+DESTINO = Path("markdown")
 DESTINO.mkdir(exist_ok=True)
 
 md_converter = MarkItDown()
