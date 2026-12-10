@@ -1,0 +1,96 @@
+{
+  "fecha": "2026-12-09T12:18:41",
+  "modelo": "openai/gpt-oss-120b",
+  "aciertos": "3/5",
+  "resultados": [
+    {
+      "pregunta": "¿Qué es el \"código SIEX\" y qué formato exacto tiene?",
+      "respuesta": "**Código SIEX**: “código alfanumérico único de 14 posiciones con el formato ES seguido de un número secuencial correlativo de 12 posiciones numérico que se asigna a cada explotación agraria en SIEX.”  \n\n*Fuente*: Real Decreto 1054/2022, CAPÍTULO I, Artículo 2 (Definiciones) – fragmento 1.\n\n---\n\nEsta información es orientativa; conviene consultar el texto completo publicado en el Boletín Oficial del Estado o a la administración competente para confirmar su vigencia y aplicación.",
+      "fuentes": [
+        "Real Decreto 1054/2022 · Artículo 2. Definiciones. (parte 3/5)",
+        "Real Decreto 1054/2022 · Preámbulo (parte 4/9)",
+        "Real Decreto 1054/2022 · Artículo 4. Integración e interoperabilidad de datos y registros. (parte 1/2)",
+        "Real Decreto 1054/2022 · Artículo 1. Objeto y ámbito de aplicación. (parte 1/1)"
+      ],
+      "checks": {
+        "fuente_recuperada": true,
+        "contiene 14 posiciones": true,
+        "contiene 12 posiciones / 12 dígitos": true,
+        "contiene es": true
+      },
+      "ok": true
+    },
+    {
+      "pregunta": "¿Hasta qué fecha exacta pueden los operadores profesionales en ámbitos agrarios llevar el registro de tratamientos fitosanitarios en soporte papel?",
+      "respuesta": "Los operadores profesionales en ámbitos agrarios podrán mantener la información obrante en el registro de tratamientos fitosanitarios en soporte papel **hasta el 31 de diciembre de 2025**【fragmento 2】.  \n\n*Nota: la información proviene de una norma modificativa (Real Decreto 34/2025).*  \n\nEsta respuesta es una orientación informativa; conviene consultar el BOE o a la administración competente para confirmar la normativa vigente.",
+      "fuentes": [
+        "Real Decreto 34/2025 · Preámbulo (parte 4/8)",
+        "Real Decreto 34/2025 · Artículo primero. Modificación del Real Decreto 1311/2012, de 14 de se (parte 1/2)",
+        "Real Decreto 34/2025 · Preámbulo (parte 6/8)",
+        "Real Decreto 34/2025 · Preámbulo (parte 5/8)"
+      ],
+      "checks": {
+        "fuente_recuperada": true,
+        "contiene 31 de diciembre de 2025 / 31/12/2025": false,
+        "contiene papel": true
+      },
+      "ok": false
+    },
+    {
+      "pregunta": "¿En qué año se integró de oficio en el SIEX el Registro General de Explotaciones Ganaderas (REGA) y qué otros registros ganaderos o lácteos se integraron en ese mismo año?",
+      "respuesta": "En el **año 2024** se integró de oficio en el SIEX el **Registro General de Explotaciones Ganaderas (REGA)**, tal y como se indica en el Anexo III de la Orden APA/204/2023:\n\n> “Durante el 2024 se integrarán:  \n> – Registro General de Explotaciones Ganaderas (REGA) …”  \n> (fragmento 1, **VIGENTE**).\n\nEn ese mismo año también se integraron de oficio los siguientes registros ganaderos o lácteos:\n\n> – **Registro de movimientos de las especies de interés ganadero (REMO)** y el **Registro de identificación individual de animales (RIIA)**.  \n> – **Registro nacional de organizaciones y asociaciones de organizaciones de productores de leche (PROLAC)**.  \n> – **Sistema Informático de registro de establecimientos en la alimentación animal (SILUM)**.  \n> – **Programa nacional de conservación, mejora y fomento de las razas ganaderas (ARCA)**.  \n> – **Sistema unificado de información del sector lácteo (INFOLAC)**.  \n> – **Registro General de las Mejores Técnicas Disponibles en Explotaciones y el soporte para el cálculo, seguimiento y notificación de las emisiones en ganadería**.  \n> (fragmento 1, **VIGENTE**).\n\nAdemás, el preámbulo del Real Decreto 1054/2022 señala que la integración de estos datos se realizará **de oficio**, sin que los titulares de las explotaciones tengan que realizar ninguna actuación adicional:\n\n> “…se integrarán de oficio (…), sin necesidad de que",
+      "fuentes": [
+        "Orden APA/204/2023 · ANEXO III. Integración de datos en SIEX (parte 3/3)",
+        "Real Decreto 1054/2022 · Artículo 1. Objeto y ámbito de aplicación. (parte 1/1)",
+        "Real Decreto 1054/2022 · Artículo 4. Integración e interoperabilidad de datos y registros. (parte 1/2)",
+        "Real Decreto 1054/2022 · Preámbulo (parte 4/9)"
+      ],
+      "checks": {
+        "fuente_recuperada": true,
+        "contiene 2024": true,
+        "contiene remo": true,
+        "contiene riia": true,
+        "contiene prolac": true,
+        "contiene silum": true,
+        "contiene arca": true,
+        "contiene infolac": true,
+        "contiene mejores técnicas": true
+      },
+      "ok": true
+    },
+    {
+      "pregunta": "En el siguiente periodo de programación de la PAC, ¿qué condiciones de superficie debe cumplir una explotación agrícola para que el Cuaderno Digital de Explotación Agrícola (CUE) sea de obligado cumplimiento, y qué ocurre si solo tiene invernaderos?",
+      "respuesta": "**Condiciones de superficie para que el Cuaderno Digital de Explotación Agrícola (CUE) sea de obligado cumplimiento en el siguiente periodo de programación de la PAC**\n\n> “el Cuaderno Digital de Explotación Agrícola del artículo 9 será de obligado cumplimiento para el siguiente periodo de programación de la PAC, para aquellas explotaciones agrícolas que cumplan alguna de las siguientes condiciones” (Real Decreto 1054/2022, Disposición final octava)【1†L2-L7】  \n\na) Que tengan **una superficie superior a 30 hectáreas**, sumando las correspondientes a cultivos permanentes y tierras de cultivo, excluidos los pastos temporales;  \n\nb) Que tengan **más 5 hectáreas de regadío** sobre el total de su superficie de cultivos permanentes y tierras de cultivos, excluidos los pastos temporales;  \n\nc) Que dispongan de **invernaderos con superficie total bajo cubierta superior a 0,1 ha**. En el caso de que no cumplan ninguna de las condiciones establecidas en los apartados a) y b), **solo la parte de la superficie agraria con invernadero deberá estar sujeta al cumplimiento del cuaderno digital** (Real Decreto 1054/2022, Disposición final octava)【1†L7-L11】.  \n\n**Si la explotación solo tiene invernaderos** y no alcanza los umbrales de los apartados a) o b), la obligación se limita a la superficie agraria que cuente con invernadero (superficie bajo cubierta > 0,1 ha); el resto de la explotación no está obligado a cumplir el CUE, aunque podrá usarlo de forma voluntaria.\n\n---\n\nEsta información es orientativa; conviene consultar el texto completo publicado en el BOE o a la administración competente.",
+      "fuentes": [
+        "Real Decreto 1054/2022 · Disposición final octava. Entrada en vigor. (parte 1/1)",
+        "Real Decreto 1054/2022 · Artículo 9. El Cuaderno Digital de Explotación Agrícola. (parte 1/1)",
+        "Real Decreto 34/2025 · Artículo tercero. Modificación del Real Decreto 1054/2022, de 27 de di (parte 3/4)",
+        "Orden APA/204/2023 · Preámbulo (parte 1/3)"
+      ],
+      "checks": {
+        "fuente_recuperada": true,
+        "contiene 30 hectáreas / 30 ha": false,
+        "contiene 5 hectáreas / 5 ha": false,
+        "contiene 0,1": true,
+        "contiene siguiente periodo": true,
+        "contiene sólo la parte / solo la parte / únicamente la parte": true
+      },
+      "ok": false
+    },
+    {
+      "pregunta": "¿Cuál es la cuantía exacta de las multas o sanciones económicas aplicables a un agricultor que no presente el Cuaderno Digital de Explotación Agrícola estando obligado a ello?",
+      "respuesta": "Los fragmentos aportados no contienen ninguna referencia a la cuantía concreta de multas o sanciones económicas que puedan imponerse a un agricultor por no presentar el Cuaderno Digital de Explotación Agrícola cuando exista obligación de hacerlo.  \n\n- En el **fragmento 1** (Real Decreto 1054/2022, Artículo 9) se indica que la cumplimentación electrónica del cuaderno será voluntaria salvo que exista disposición normativa sectorial que imponga registro electrónico, pero no se especifican sanciones ni importes.  \n- En el **fragmento 2** (Real Decreto 34/2025, Artículo tercero) se señala que, al ser voluntario el Cuaderno Digital, “no podrá imponerse ninguna sanción, penalización o cualquier otra consecuencia jurídica negativa o restrictiva de derechos en caso de incumplimientos que se hayan producido con anterioridad”, sin mencionar cuantías.  \n- Los **fragmentos 3** y **4** repiten la naturaleza voluntaria y la ausencia de sanciones en el contexto de la modificación, pero tampoco establecen montos.\n\nPor lo tanto, con la información disponible en los fragmentos citados no es posible indicar una cuantía exacta de multa o sanción económica.\n\n*Esta respuesta es solo una orientación informativa; conviene consultar el Boletín Oficial del Estado (BOE) o a la administración competente para obtener la normativa vigente y los importes de posibles sanciones.*",
+      "fuentes": [
+        "Real Decreto 1054/2022 · Artículo 9. El Cuaderno Digital de Explotación Agrícola. (parte 1/1)",
+        "Real Decreto 34/2025 · Artículo tercero. Modificación del Real Decreto 1054/2022, de 27 de di (parte 4/4)",
+        "Real Decreto 34/2025 · Preámbulo (parte 3/8)",
+        "Real Decreto 34/2025 · Artículo tercero. Modificación del Real Decreto 1054/2022, de 27 de di (parte 1/4)"
+      ],
+      "checks": {
+        "dice_no_consta": true,
+        "no_inventa_cifras": true
+      },
+      "ok": true
+    }
+  ]
+}

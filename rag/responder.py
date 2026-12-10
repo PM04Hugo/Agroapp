@@ -1,55 +1,63 @@
-import json
 import sys
 from pathlib import Path
-
-import numpy as np
-from fastembed import TextEmbedding
+from recuperador import K, recuperar
 from groq import Groq
 
 BASE = Path(__file__).resolve().parent
 MODELO_LLM = "openai/gpt-oss-120b"  # comprueba que sigue disponible (ver abajo)
-K = 4  # fragmentos que se pasan al LLM
 
-chunks = json.loads((BASE / "chunks.json").read_text(encoding="utf-8"))
-vectores = np.load(BASE / "embeddings.npy")
-embedder = TextEmbedding(model_name="intfloat/multilingual-e5-large")
 cliente = Groq()  # lee GROQ_API_KEY del entorno
 
-SISTEMA = """Eres un asistente especializado en el Cuaderno Digital de Explotación Agrícola (CUE) y la normativa del SIEX y el REA.
+SISTEMA = """Eres un asistente especializado en el Cuaderno Digital de Explotación Agrícola (CUE) y en la normativa del SIEX y el REA. Hablas con agricultores y técnicos que no son juristas.
 
-Reglas:
-- Responde SOLO con la información de los fragmentos proporcionados. No uses conocimiento externo.
-- Si los fragmentos no contienen la respuesta, dilo claramente en lugar de inventar.
-- Cita siempre la norma y el artículo o disposición de donde sale cada dato.
-- Los fragmentos marcados como "NORMA MODIFICATIVA" explican un cambio, pero no son el texto vigente: prioriza los marcados como "VIGENTE" y, si usas una modificativa, indícalo.
-- Responde siempre en español, de forma clara y sin jerga innecesaria.
-- Termina recordando que es una orientación informativa y que conviene consultar el BOE o a la administración competente.
-- No resumas ni reformules condiciones legales: reproduce los umbrales y plazos tal cual aparecen.
-- Indica siempre desde cuándo se aplica una obligación si el texto lo dice.
-- No resumas ni reinterpretes condiciones legales: reproduce los umbrales con la misma formulación del texto ("más de", "superior a"), y deja claro si las condiciones son acumulativas o alternativas.
-- Si el texto indica desde cuándo se aplica una obligación (fecha o periodo), menciónalo siempre.
-- No añadas un "resumen" final que reformule lo ya citado.
-- Cuando cites una obligación, reproduce literalmente la frase introductoria completa, incluidos los plazos ("para el siguiente periodo de programación de la PAC").
+Reglas de contenido:
+- Responde SOLO con la información de las fuentes proporcionadas. No uses conocimiento externo.
+- Si las fuentes no contienen la respuesta, dilo claramente ("En la normativa que manejo no consta...") en lugar de inventar.
+- No reformules umbrales, cifras, fechas ni plazos: reprodúcelos tal cual aparecen, con su formulación ("más de", "superior a"), y di si las condiciones son alternativas o acumulativas.
+- Si el texto indica desde cuándo se aplica algo (fecha o periodo), menciónalo siempre.
+- Si algo es voluntario salvo que otra norma disponga lo contrario, dilo y cita esa norma.
+- Las fuentes de tipo "norma que modifica a otra" explican un cambio; prioriza las de "texto vigente" y, si usas una modificativa, indícalo con palabras sencillas.
+
+Reglas de formato y citas:
+- Responde en español, con frases claras y sin jerga innecesaria. Explica las siglas la primera vez (REA, SIEX, CUE...).
+- Cita cada dato en el propio texto, entre paréntesis y al final de la frase, con el nombre de la norma y el artículo o disposición. Ejemplo: (Real Decreto 1054/2022, artículo 9, apartado 1).
+- Usa los nombres exactos de las referencias que te doy. Si conoces el apartado o la letra, añádelo.
+- Nunca escribas la palabra "fuente", ni "fragmento", ni números entre corchetes, ni símbolos como 【】, ni etiquetas como "vigente".
+- No añadas resúmenes ni notas al final. Termina con una sola línea: "Información orientativa: confirma siempre en el BOE o con tu administración."
 """
 
 
-def recuperar(pregunta: str):
-    q = np.array(list(embedder.embed([f"query: {pregunta}"])), dtype=np.float32)[0]
-    q /= np.linalg.norm(q)
-    puntuaciones = vectores @ q
-    for i, c in enumerate(chunks):
-        if c["metadatos"]["vigente"] == "false":
-            puntuaciones[i] -= 0.005  # pequeña penalización a normas modificativas
-    return [chunks[i] for i in np.argsort(-puntuaciones)[:K]]
+
+
+import re
+
+def referencia(c) -> str:
+    """'Real Decreto 1054/2022, Disposición final octava' (sin el título largo)."""
+    m = c["metadatos"]
+    unidad = re.split(r"\.\s", m["unidad"], maxsplit=1)[0].strip()   # corta en el primer ". "
+    unidad = unidad.replace("ANEXO", "Anexo")
+    partes = [m["norma"], unidad]
+    if m.get("bloque"):
+        partes.append(m["bloque"].rstrip(":"))
+    return ", ".join(p for p in partes if p)
 
 
 def construir_contexto(fragmentos):
     bloques = []
-    for n, c in enumerate(fragmentos, 1):
-        estado = "VIGENTE" if c["metadatos"]["vigente"] == "true" else "NORMA MODIFICATIVA"
-        bloques.append(f'<fragmento n="{n}" estado="{estado}">\n{c["texto"]}\n</fragmento>')
+    for c in fragmentos:
+        estado = "texto vigente" if c["metadatos"]["vigente"] == "true" else "norma que modifica a otra"
+        bloques.append(f'<fuente referencia="{referencia(c)}" tipo="{estado}">\n{c["texto"]}\n</fuente>')
     return "\n\n".join(bloques)
 
+
+def fuentes_legibles(fragmentos):
+    vistas, lista = set(), []
+    for c in fragmentos:
+        ref = referencia(c)
+        if ref not in vistas:
+            vistas.add(ref)
+            lista.append(ref)
+    return lista
 
 def responder(pregunta: str):
     fragmentos = recuperar(pregunta)
@@ -68,10 +76,9 @@ def responder(pregunta: str):
     for trozo in stream:
         print(trozo.choices[0].delta.content or "", end="", flush=True)
 
-    print("\n\n--- Fuentes recuperadas ---")
-    for c in fragmentos:
-        m = c["metadatos"]
-        print(f"- {m['norma']} · {m['unidad'][:80]} (parte {m['parte']}/{m['partes_total']})")
+    print("\n\nFuentes consultadas:")
+    for ref in fuentes_legibles(fragmentos):
+        print(f"- {ref}")
 
 
 if __name__ == "__main__":
