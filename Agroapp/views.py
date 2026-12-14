@@ -48,13 +48,18 @@ def registro_view(request):
         ).delete()
         ## Esto de cara a futuro se podría cambiar a un daemon que corra por detras de todo el sistema, por ahora es una comprobación
         ## Si hay dos simultaneos podría haber problemas, por ello mejor de cara a futuro el daemon, por ahora sirve
-        
+        ## Tener en cuenta que solo se muere el usuario en registro, aunque caduque el token sigue existiendo el user
         usuario = request.POST.get('usuario', '').strip().lower()
         nombre = request.POST.get('nombre', 'usuario').strip()
         apellido = request.POST.get('apellido', '').strip()
         telefono = request.POST.get('telefono', '').strip()
         email = request.POST.get('email', '').strip().lower()
         password = request.POST.get('password', '')
+        password2 = request.POST.get('password2')
+
+        if password != password2:
+            messages.error(request, "Las contraseñas no coinciden.")
+            return redirect('registro')
 
         if Usuario.objects.filter(username=usuario).exists():
             messages.error(request, 'El nombre de usuario ya está en uso')

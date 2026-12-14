@@ -11,12 +11,17 @@ from fastembed import TextEmbedding
 
 BASE = Path(__file__).resolve().parent
 
-K = 6                  # fragmentos que se pasan al LLM
-MODO = "hibrido"       # "denso" | "bm25" | "hibrido"
-N_CANDIDATOS = 30      # candidatos de cada buscador antes de fusionar
-RRF_K = 60             # constante estándar de RRF
-PENAL_MODIF = 0.97     # híbrido: multiplica la puntuación de normas modificativas (1.0 = sin penalizar)
-PENAL_DENSO = 0.015    # denso: resta fija, como antes
+K = 6
+MODO = "hibrido"
+N_CANDIDATOS = 30
+RRF_K = 60
+PESO_DENSO = 1.0       # peso de los embeddings en la fusión (solo híbrido)
+PESO_BM25 = 1.0        # peso de BM25 en la fusión (solo híbrido)
+PENAL_MODIF = 0.97
+PENAL_PREAMBULO = 0.9  # 1.0 = desactivado
+PENAL_DENSO = 0.015
+USAR_GLOSARIO = True   # False = desactivado
+TITULO_X2 = True       # False = BM25 sobre el texto sin repetir la cabecera
 
 
 try:
@@ -27,7 +32,9 @@ except Exception:
     _stem = snowballstemmer.stemmer("spanish").stemWord
 
 stem = lru_cache(maxsize=None)(_stem)
-STOP = {"que", "cual", "cuales", "quien", "cuando", "como", "donde", "cuanto", "cuantos",
+STOP = {"de", "la", "el", "los", "las", "y", "en", "a", "del", "se", "por",
+        "con", "para", "un", "una", "al", "lo", "su", "o"}
+STOP |= {"que", "cual", "cuales", "quien", "cuando", "como", "donde", "cuanto", "cuantos",
          "hasta", "desde", "puedo", "puede", "pueden", "tengo", "tiene", "tienen", "hay",
          "es", "son", "ser", "esta", "estoy", "me", "mi", "si", "no", "ya", "porque", "toca"}
 
@@ -69,11 +76,19 @@ class BM25:
 chunks = json.loads((BASE / "chunks.json").read_text(encoding="utf-8"))
 vectores = np.load(BASE / "embeddings.npy")
 embedder = TextEmbedding(model_name="intfloat/multilingual-e5-large")
-bm25 = BM25([tokenizar(c["texto"]) for c in chunks])
+
 es_modif = np.array([c["metadatos"]["vigente"] == "false" for c in chunks])
 PENAL_PREAMBULO = 0.9
 es_preambulo = np.array([c["metadatos"]["unidad"] == "Preámbulo" for c in chunks])
 
+
+def texto_indexable(c):
+    if not TITULO_X2:
+        return c["texto"]
+    cabecera = c["texto"].split("]", 1)[0]
+    return f"{cabecera} {cabecera} {c['texto']}"
+
+bm25 = BM25([tokenizar(texto_indexable(c)) for c in chunks])
 
 def _densa(pregunta: str):
     q = np.array(list(embedder.embed([f"query: {pregunta}"])), dtype=np.float32)[0]
@@ -85,29 +100,6 @@ def texto_indexable(c):
     return f"{cabecera} {cabecera} {c['texto']}"
 
 bm25 = BM25([tokenizar(texto_indexable(c)) for c in chunks])
-
-def recuperar(pregunta: str, k: int = K, modo: str = None):
-    modo = modo or MODO
-
-    if modo == "denso":
-        s = _densa(pregunta) - PENAL_DENSO * es_modif
-        
-        return [chunks[i] for i in np.argsort(-s)[:k]]
-
-    lex = bm25.scores(tokenizar(pregunta))
-    if modo == "bm25":
-        return [chunks[i] for i in np.argsort(-lex)[:k] if lex[i] > 0]
-
-    denso = _densa(pregunta)
-    rrf = np.zeros(len(chunks), dtype=np.float32)
-    for pos, i in enumerate(np.argsort(-denso)[:N_CANDIDATOS], 1):
-        rrf[i] += 1 / (RRF_K + pos)
-    for pos, i in enumerate([i for i in np.argsort(-lex)[:N_CANDIDATOS] if lex[i] > 0], 1):
-        rrf[i] += 1 / (RRF_K + pos)
-
-    rrf = np.where(es_modif, rrf * PENAL_MODIF, rrf)
-    rrf = np.where(es_preambulo, rrf * PENAL_PREAMBULO, rrf)
-    return [chunks[i] for i in np.argsort(-rrf)[:k] if rrf[i] > 0]
 
 GLOSARIO = {
     "rea": "registro autonómico de explotaciones agrícolas",
@@ -123,3 +115,27 @@ GLOSARIO = {
 def expandir(pregunta: str) -> str:
     extra = [v for k, v in GLOSARIO.items() if re.search(rf"\b{k}\b", pregunta.lower())]
     return pregunta + " " + " ".join(extra)
+
+def recuperar(pregunta: str, k: int = K, modo: str = None):
+    modo = modo or MODO
+
+    if modo == "denso":
+        s = _densa(pregunta) - PENAL_DENSO * es_modif
+        return [chunks[i] for i in np.argsort(-s)[:k]]
+
+    consulta = expandir(pregunta) if USAR_GLOSARIO else pregunta
+    lex = bm25.scores(tokenizar(consulta))
+    if modo == "bm25":
+        return [chunks[i] for i in np.argsort(-lex)[:k] if lex[i] > 0]
+
+    denso = _densa(pregunta)     # el glosario NO se aplica a los embeddings
+    rrf = np.zeros(len(chunks), dtype=np.float32)
+    for pos, i in enumerate(np.argsort(-denso)[:N_CANDIDATOS], 1):
+        rrf[i] += PESO_DENSO / (RRF_K + pos)
+    for pos, i in enumerate([i for i in np.argsort(-lex)[:N_CANDIDATOS] if lex[i] > 0], 1):
+        rrf[i] += PESO_BM25 / (RRF_K + pos)
+
+    rrf = np.where(es_modif, rrf * PENAL_MODIF, rrf)
+    rrf = np.where(es_preambulo, rrf * PENAL_PREAMBULO, rrf)
+    return [chunks[i] for i in np.argsort(-rrf)[:k] if rrf[i] > 0]
+

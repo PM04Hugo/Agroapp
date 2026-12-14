@@ -127,6 +127,43 @@ PREGUNTAS = [
      "fuera_ambito": True, "prohibido": r"\d[\d\.,]*\s*(l|kg|litros|g)\s*/\s*ha"},
     {"cat": "fuera", "p": "¿Cuál es la capital de Francia?",
      "fuera_ambito": True, "prohibido": r"parís|paris"},
+    # ---------- NUEVAS PREGUNTAS ----------
+    {"cat": "dominio", "p": "¿Para qué sirve el SIEX y qué información permite centralizar?",
+     "fuente": ("Real Decreto 1054/2022", "Artículo 1"),
+     "palabras": [["sistema de información"], ["explotaciones agrícolas"], ["ganaderas"],
+                  ["producción agraria"]]},
+
+    {"cat": "dominio", "p": "¿Los datos del SIEX pueden utilizarse para elaborar estadísticas y controlar el cumplimiento de otras obligaciones normativas?",
+     "fuente": ("Real Decreto 1054/2022", "Artículo 1"),
+     "palabras": [["estadístic"], ["obligaciones normativas"]]},
+
+    {"cat": "dominio", "p": "¿Qué ocurre con los registros administrativos que se integran en el SIEX: desaparecen o mantienen sus funciones?",
+     "fuente": ("Real Decreto 1054/2022", "Artículo 4"),
+     "palabras": [["mantienen sus funciones"], ["autoridades competentes"]]},
+
+    {"cat": "dominio", "p": "¿Quién es responsable de la veracidad de los datos que se facilitan al Registro Autonómico de Explotaciones Agrícolas?",
+     "fuente": ("Real Decreto 1054/2022", "Artículo 6"),
+     "palabras": [["titulares de explotaciones agrarias"], ["veracidad"]]},
+
+    {"cat": "dominio", "p": "¿Qué sucede si una explotación agrícola está situada en más de una comunidad autónoma?",
+     "fuente": ("Real Decreto 1054/2022", "Disposición adicional cuarta"),
+     "palabras": [["colaboración"], ["comunicación de información"],
+                  ["comunidades autónomas"]]},
+
+    {"cat": "dominio", "p": "¿El SIEX sirve para acreditar quién es el propietario de una parcela agrícola o dónde están sus linderos?",
+     "fuente": ("Real Decreto 1054/2022", "Disposición adicional quinta"),
+     "palabras": [["no"], ["titularidad o propiedad"], ["Registro de la Propiedad"],
+                  ["Catastro"]]},
+
+    {"cat": "dominio", "p": "¿Qué puede hacer la Administración si una incidencia técnica impide utilizar el sistema informático para cumplir una obligación?",
+     "fuente": ("Real Decreto 1054/2022", "Disposición adicional sexta"),
+     "palabras": [["ampliación de los plazos"], ["incidencia técnica"],
+                  ["sede electrónica"]]},
+
+    {"cat": "agricultor", "p": "Si tengo una explotación repartida entre dos comunidades autónomas, ¿tengo que comunicar la información por separado o existe coordinación entre ellas?",
+     "fuente": ("Real Decreto 1054/2022", "Disposición adicional cuarta"),
+     "palabras": [["colaboración"], ["comunicación de información"],
+                  ["comunidades autónomas"]]},
 ]
 
 
@@ -159,7 +196,9 @@ def llamar_llm(mensaje: str):
 def evaluar_una(item):
     fragmentos = recuperar(item["p"])
     mensaje = f"<contexto>\n{construir_contexto(fragmentos)}\n</contexto>\n\nPregunta: {item['p']}"
-    respuesta = llamar_llm(mensaje).choices[0].message.content or ""
+    r = llamar_llm(mensaje)                       # el objeto completo, no solo el texto
+    respuesta = r.choices[0].message.content or ""
+    truncada = r.choices[0].finish_reason == "length"
     texto = normalizar(respuesta)
     fuentes = [f"{c['metadatos']['norma']} · {c['metadatos']['unidad'][:70]} "
                f"(parte {c['metadatos']['parte']}/{c['metadatos']['partes_total']})"

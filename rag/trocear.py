@@ -151,6 +151,10 @@ def main():
                 sufijo = f" (parte {i}/{len(trozos)})" if len(trozos) > 1 else ""
                 contexto = " · ".join(x for x in [norma, u["capitulo"], u["seccion"],
                                                   u["titulo"], etiqueta.rstrip(":")] if x)
+                m_anio = re.search(r"\d{4}", etiqueta)
+                if m_anio:
+                    contexto += (f" · Registros que se integran de oficio en el SIEX "
+                                 f"en el año {m_anio.group(0)}")
                 texto_chunk = f"{etiqueta}\n{parte}" if etiqueta else parte
                 chunks.append({
                     "id": f"{archivo.stem}-{u_idx:03d}-{i}",
