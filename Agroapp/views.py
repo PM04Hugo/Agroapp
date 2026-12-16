@@ -1,19 +1,32 @@
+import json
+
 from django.shortcuts import render, redirect
 from django.contrib.auth import login, authenticate, logout, get_user_model
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from django.contrib import messages
 from django.core.mail import send_mail
 from django.urls import reverse
 from datetime import timedelta
 from django.utils import timezone
 from django.conf import settings
+from django.http import JsonResponse
 
 from .tokens import account_activation_token
 
 
 Usuario = get_user_model()
 
+from rag.responder import generar_respuesta
 
-
+from rag.responder import (
+    SISTEMA,
+    MODELO_LLM,
+    cliente,
+    construir_contexto,
+    fuentes_legibles,
+    recuperar,
+)
 
 
 ####################################################################################
@@ -127,8 +140,57 @@ def login_view(request):
     
     return render(request, 'login.html') 
 
+def logout_view(request):
+    logout(request)
+    messages.success(request, 'Has cerrado sesión correctamente.')
+    return redirect('login')
 
+
+@login_required
 def home_view(request):
     return render(request, 'home.html')
 
 #Adios
+
+@login_required
+def rag_view(request):
+    return render(request, 'rag.html')
+
+@login_required
+@require_POST
+def chatapi_view(request):
+    try:
+        datos = json.loads(request.body)
+    except json.JSONDecodeError:
+        return JsonResponse({"error": "Petición no válida."}, status=400)
+
+    pregunta = (datos.get("pregunta") or "").strip()
+    if not pregunta:
+        return JsonResponse({"error": "La pregunta está vacía."}, status=400)
+    if len(pregunta) > 1000:
+        return JsonResponse({"error": "La pregunta es demasiado larga."}, status=400)
+
+    try:
+        respuesta, fuentes = generar_respuesta(pregunta)
+    except Exception:
+        return JsonResponse({"error": "El asistente no está disponible ahora mismo."}, status=502)
+
+    return JsonResponse({"respuesta": respuesta, "fuentes": fuentes})
+
+
+def generar_respuesta(pregunta: str):
+    """Misma lógica que `responder()`, pero devuelve el texto en vez de imprimirlo."""
+    fragmentos = recuperar(pregunta)
+    mensaje = f"<contexto>\n{construir_contexto(fragmentos)}\n</contexto>\n\nPregunta: {pregunta}"
+
+    completion = cliente.chat.completions.create(
+        model=MODELO_LLM,
+        temperature=0.1,
+        max_tokens=1200,
+        messages=[
+            {"role": "system", "content": SISTEMA},
+            {"role": "user", "content": mensaje},
+        ],
+    )
+    texto = completion.choices[0].message.content or ""
+    return texto, fuentes_legibles(fragmentos)

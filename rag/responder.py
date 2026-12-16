@@ -1,7 +1,14 @@
 import sys
 from pathlib import Path
-from recuperador import K, recuperar
+try:
+    from .recuperador import K, recuperar  
+except ImportError:
+    from recuperador import K, recuperar 
 from groq import Groq
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 BASE = Path(__file__).resolve().parent
 MODELO_LLM = "openai/gpt-oss-120b"  # comprueba que sigue disponible (ver abajo)
@@ -26,6 +33,7 @@ Reglas de formato y citas:
 - Usa los nombres exactos de las referencias que te doy. Si conoces el apartado o la letra, añádelo.
 - Nunca escribas la palabra "fuente", ni "fragmento", ni números entre corchetes, ni símbolos como 【】, ni etiquetas como "vigente".
 - No añadas resúmenes ni notas al final. Termina con una sola línea: "Información orientativa: confirma siempre en el BOE o con tu administración."
+
 """
 
 
@@ -82,7 +90,28 @@ def responder(pregunta: str):
     for ref in fuentes_legibles(fragmentos):
         print(f"- {ref}")
 
+def generar_respuesta(pregunta: str):
+    fragmentos = recuperar(pregunta)
+    mensaje = f"<contexto>\n{construir_contexto(fragmentos)}\n</contexto>\n\nPregunta: {pregunta}"
+
+    completion = cliente.chat.completions.create(
+        model=MODELO_LLM,
+        temperature=0.1,
+        max_tokens=1200,
+        messages=[
+            {"role": "system", "content": SISTEMA},
+            {"role": "user", "content": mensaje},
+        ],
+    )
+    return completion.choices[0].message.content or "", fuentes_legibles(fragmentos)
+
 
 if __name__ == "__main__":
     pregunta = " ".join(sys.argv[1:]) or "¿Quién está obligado a llevar el cuaderno digital?"
     responder(pregunta)
+
+if __name__ == "__main__":
+    pregunta = " ".join(sys.argv[1:]) or "¿Quién está obligado a llevar el cuaderno digital?"
+    responder(pregunta)
+    
+
